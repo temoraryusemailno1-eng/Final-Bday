@@ -1,0 +1,455 @@
+/* =====================================================================
+   GATE IMAGE + PEACOCK FEATHER PNG + NEW FRAMED VIDEO THEME PAGES
+   Isolated here so existing pages stay untouched.
+   ===================================================================== */
+
+/* ---------- 1 · GOLDEN GATE & PEACOCK FEATHER PNG ---------- */
+#screen-gate {
+  background: radial-gradient(circle at 50% 42%, #3b1a09 0%, #170903 62%, #070301 100%);
+  padding: 0 !important;
+  overflow: hidden;
+  display: grid !important;
+  place-items: center;
+}
+
+#screen-gate .gate-behind {
+  background: radial-gradient(circle at 50% 48%, #fffbe0 0%, #ffd25a 30%, #c95f08 68%, #2a0e02 100%);
+  opacity: .55;
+  transition: opacity 2.6s ease, filter 2.6s ease;
+}
+
+#screen-gate.open .gate-behind {
+  opacity: 1;
+  filter: brightness(1.18);
+}
+
+#screen-gate .gate-aura {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 200, .95) 0%, rgba(255, 200, 80, .55) 45%, transparent 72%);
+  transform: scale(.65);
+  opacity: .4;
+  transition: transform 3.2s cubic-bezier(.22, .9, .3, 1), opacity 2.5s ease;
+}
+
+#screen-gate.open .gate-aura {
+  transform: scale(1.9);
+  opacity: 1;
+}
+
+#screen-gate .gate-lotus {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(4.5rem, 15vw, 6.8rem);
+  transform: scale(.85);
+  transition: transform 2.8s cubic-bezier(.22, .9, .3, 1), filter 2s ease;
+}
+
+#screen-gate.open .gate-lotus {
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 2.4rem #fff6b8);
+}
+
+.gate-stage {
+  position: relative;
+  z-index: 3;
+  width: min(98vw, 72dvh, 540px);
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 3.6s cubic-bezier(.3, 0, .2, 1);
+}
+
+#screen-gate.open .gate-stage {
+  transform: scale(1.08);
+}
+
+.gate-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.door-img {
+  position: absolute;
+  top: 25%;
+  height: 58.7891%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 3.2s cubic-bezier(.38, .04, .18, 1), filter 2.2s ease;
+  will-change: transform;
+}
+
+.door-img.door-l {
+  left: 16.8945%;
+  width: 32.9102%;
+  transform-origin: 0% 50%;
+}
+
+.door-img.door-r {
+  left: 49.8047%;
+  width: 34.5703%;
+  transform-origin: 100% 50%;
+}
+
+#screen-gate.open .door-img.door-l {
+  transform: rotateY(108deg);
+  filter: brightness(1.18) drop-shadow(0 0 1.2rem rgba(255, 224, 130, .75));
+}
+
+#screen-gate.open .door-img.door-r {
+  transform: rotateY(-108deg);
+  filter: brightness(1.18) drop-shadow(0 0 1.2rem rgba(255, 224, 130, .75));
+}
+
+.gate-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 .9rem 2.2rem rgba(0, 0, 0, .75));
+}
+
+.gate-touch-mid {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 30%;
+  bottom: 20%;
+  z-index: 4;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+#screen-gate.open .gate-touch-mid {
+  pointer-events: none;
+}
+
+/* Override default SVG feather styling for PNG peacock feather */
+#screen-gate #feather {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  z-index: 5;
+  width: clamp(5.5rem, 23%, 8rem);
+  aspect-ratio: 1 / 1;
+  padding: .35rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 170, .32) 0%, rgba(255, 210, 100, .1) 52%, transparent 72%);
+  transform: translate(-50%, -50%);
+  animation: feathPng 3.2s ease-in-out infinite;
+  filter: none;
+  transition: opacity .85s ease, transform 1.1s var(--ease-out);
+}
+
+#screen-gate #feather img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 1.1rem rgba(255, 233, 160, .95)) drop-shadow(0 .25rem .6rem rgba(0, 0, 0, .6));
+}
+
+@keyframes feathPng {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg) scale(1); }
+  50% { transform: translate(-50%, -55%) rotate(4deg) scale(1.05); }
+}
+
+#screen-gate.open #feather {
+  opacity: 0;
+  transform: translate(-50%, -74%) scale(1.25) rotate(14deg);
+  pointer-events: none;
+}
+
+#screen-gate .gate-text {
+  top: auto;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  padding: 0 1rem;
+  color: #fff3dc;
+  text-shadow: 0 .15rem .9rem rgba(0, 0, 0, .9), 0 0 1.5rem rgba(255, 195, 90, .55);
+}
+
+/* ---------- 2 · NEW FRAMED VIDEO PAGES & COLOUR THEMES ---------- */
+#scene {
+  transition: opacity .85s ease;
+}
+
+body[data-clip] #scene {
+  opacity: 0;
+}
+
+#clip-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--cb-bg, #fff);
+  transition: opacity .85s ease, background .9s ease;
+}
+
+body[data-clip] #clip-backdrop {
+  opacity: 1;
+}
+
+#clip-backdrop .cb-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(3.8rem);
+  opacity: .7;
+  will-change: transform;
+}
+
+#clip-backdrop .cb-1 {
+  width: 48vmax;
+  height: 48vmax;
+  left: -14vmax;
+  top: -10vmax;
+  background: radial-gradient(circle, var(--cb-orb1, transparent) 0%, transparent 68%);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+
+#clip-backdrop .cb-2 {
+  width: 44vmax;
+  height: 44vmax;
+  right: -12vmax;
+  top: 22vh;
+  background: radial-gradient(circle, var(--cb-orb2, transparent) 0%, transparent 68%);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+
+#clip-backdrop .cb-3 {
+  width: 46vmax;
+  height: 46vmax;
+  left: 12vw;
+  bottom: -16vmax;
+  background: radial-gradient(circle, var(--cb-orb3, transparent) 0%, transparent 68%);
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+
+/* Colour palettes extracted directly from each video */
+body[data-clip="band"] {
+  --cb-bg: linear-gradient(165deg, #6fd6bf 0%, #8be0cb 48%, #c7eb94 100%);
+  --cb-orb1: #41bfa4;
+  --cb-orb2: #b9e46b;
+  --cb-orb3: #f28e64;
+  --clip-ink: #11473c;
+  --clip-sub: #1c5f50;
+  --clip-frame-bg: linear-gradient(155deg, rgba(255, 255, 255, .9), rgba(226, 252, 244, .82));
+  --clip-frame-border: rgba(255, 255, 255, .95);
+  --clip-frame-inner: rgba(24, 128, 106, .35);
+  --clip-frame-glow: 0 1.6rem 3.2rem -1rem rgba(18, 92, 76, .42);
+  --clip-btn-bg: linear-gradient(155deg, #1b7e6b, #145b4d);
+  --clip-btn-fg: #ffffff;
+  --clip-btn-sh: rgba(16, 84, 70, .45);
+}
+
+body[data-clip="bouquet"] {
+  --cb-bg: linear-gradient(170deg, #ffffff 0%, #fff6f8 52%, #fff8e4 100%);
+  --cb-orb1: #ffd4e3;
+  --cb-orb2: #ffe8a3;
+  --cb-orb3: #c9ebc0;
+  --clip-ink: #4a2335;
+  --clip-sub: #8b566d;
+  --clip-frame-bg: linear-gradient(155deg, #ffffff, #fff7f9);
+  --clip-frame-border: #ffd6e4;
+  --clip-frame-inner: rgba(232, 113, 154, .38);
+  --clip-frame-glow: 0 1.6rem 3.2rem -1rem rgba(175, 86, 122, .30);
+  --clip-btn-bg: linear-gradient(155deg, #f37ca4, #dc4e80);
+  --clip-btn-fg: #ffffff;
+  --clip-btn-sh: rgba(205, 62, 114, .45);
+}
+
+body[data-clip="nature"] {
+  --cb-bg: linear-gradient(165deg, #fefee2 0%, #f5f8c2 55%, #dfecc0 100%);
+  --cb-orb1: #f5f29d;
+  --cb-orb2: #f4b79b;
+  --cb-orb3: #a6d18a;
+  --clip-ink: #27441f;
+  --clip-sub: #53713e;
+  --clip-frame-bg: linear-gradient(155deg, rgba(255, 255, 245, .94), rgba(243, 248, 212, .88));
+  --clip-frame-border: #ffffff;
+  --clip-frame-inner: rgba(83, 128, 56, .36);
+  --clip-frame-glow: 0 1.6rem 3.2rem -1rem rgba(62, 102, 42, .32);
+  --clip-btn-bg: linear-gradient(155deg, #5d9444, #3d6b2b);
+  --clip-btn-fg: #ffffff;
+  --clip-btn-sh: rgba(48, 86, 33, .45);
+}
+
+body[data-clip="mandala"] {
+  --cb-bg: linear-gradient(165deg, #0b3a41 0%, #135761 52%, #092c32 100%);
+  --cb-orb1: #1e7c89;
+  --cb-orb2: #0a2e34;
+  --cb-orb3: #d9b664;
+  --clip-ink: #eefaf9;
+  --clip-sub: #b5dcdf;
+  --clip-frame-bg: linear-gradient(155deg, rgba(25, 97, 107, .82), rgba(10, 50, 56, .92));
+  --clip-frame-border: rgba(214, 242, 242, .55);
+  --clip-frame-inner: rgba(235, 198, 115, .55);
+  --clip-frame-glow: 0 1.8rem 3.6rem -1rem rgba(3, 20, 24, .75);
+  --clip-btn-bg: linear-gradient(155deg, #f3d284, #d4a13c);
+  --clip-btn-fg: #10343a;
+  --clip-btn-sh: rgba(6, 28, 32, .55);
+}
+
+body[data-clip="hbd"] {
+  --cb-bg: linear-gradient(165deg, #fdf3f2 0%, #fae4e6 52%, #eed7eb 100%);
+  --cb-orb1: #f7c5d2;
+  --cb-orb2: #d6c5f5;
+  --cb-orb3: #ffe0e4;
+  --clip-ink: #4a1534;
+  --clip-sub: #88456c;
+  --clip-frame-bg: linear-gradient(155deg, #fffdfd, #fdf0f3);
+  --clip-frame-border: rgba(255, 255, 255, .96);
+  --clip-frame-inner: rgba(200, 27, 74, .28);
+  --clip-frame-glow: 0 1.6rem 3.2rem -1rem rgba(145, 32, 86, .32);
+  --clip-btn-bg: linear-gradient(155deg, #cf2158, #6328b8);
+  --clip-btn-fg: #ffffff;
+  --clip-btn-sh: rgba(132, 30, 108, .48);
+}
+
+/* Clip screen layout */
+.clip-screen {
+  padding-top: 2.8rem !important;
+  padding-bottom: 2rem !important;
+}
+
+.clip-stage {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  width: 100%;
+  text-align: center;
+}
+
+.clip-title {
+  color: var(--clip-ink, var(--title));
+  text-shadow: none;
+  margin: 0;
+}
+
+body[data-clip="mandala"] .clip-title {
+  text-shadow: 0 .15rem 1rem rgba(0, 0, 0, .45);
+}
+
+.clip-sub {
+  margin: -.2rem 0 .2rem;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--clip-sub, var(--muted));
+}
+
+/* Decorative Video Frame */
+.clip-frame {
+  position: relative;
+  padding: .7rem;
+  border-radius: 1.5rem;
+  background: var(--clip-frame-bg);
+  border: 2px solid var(--clip-frame-border);
+  box-shadow: var(--clip-frame-glow), inset 0 1px 0 rgba(255, 255, 255, .75);
+  width: min(86vw, 23rem);
+  transition: transform .4s var(--ease-out);
+}
+
+.clip-frame--portrait {
+  width: min(68vw, 34dvh, 17.5rem);
+}
+
+.clip-frame--square {
+  width: min(84vw, 50dvh, 22rem);
+}
+
+.clip-frame::before {
+  content: "";
+  position: absolute;
+  inset: .32rem;
+  border-radius: 1.2rem;
+  border: 1.5px dashed var(--clip-frame-inner);
+  pointer-events: none;
+}
+
+.clip-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar, 1 / 1);
+  border-radius: 1.05rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, .06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.clip-viewport video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip-ctrls {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  z-index: 3;
+  display: flex;
+  gap: .35rem;
+}
+
+.clip-pill {
+  display: grid;
+  place-items: center;
+  min-width: 2.15rem;
+  height: 2.15rem;
+  padding: 0 .55rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .86);
+  color: #2b1d26;
+  font-size: .95rem;
+  font-weight: 700;
+  box-shadow: 0 .25rem .7rem rgba(0, 0, 0, .2);
+  transition: transform .2s var(--ease-spring);
+}
+
+.clip-pill:active {
+  transform: scale(.9);
+}
+
+body[data-clip="mandala"] .clip-pill {
+  background: rgba(12, 48, 54, .86);
+  color: #eefaf9;
+  border: 1px solid rgba(229, 193, 108, .45);
+}
+
+.clip-next {
+  margin-top: .25rem;
+  background: var(--clip-btn-bg) !important;
+  color: var(--clip-btn-fg) !important;
+  box-shadow: 0 .55rem 1.2rem -.3rem var(--clip-btn-sh), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .vscreen video {
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clip-backdrop .cb-orb {
+    animation: none !important;
+  }
+}
